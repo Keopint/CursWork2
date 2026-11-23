@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101820" />
+    <title>Инвентарь — Тихий маяк</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">✦ ТИХИЙ МАЯК</a>
+        <nav aria-label="Главная навигация">
+          <a href="index.html">Главная</a><a href="game.html">Игра</a
+          ><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a
+          ><a href="about.html">О проекте</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="page-heading">
+        <p class="eyebrow">ВАШЕ ПУТЕШЕСТВИЕ / 01</p>
+        <h1>Инвентарь</h1>
+        <p>Всё, что вы нашли и узнали на острове.</p>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <p class="eyebrow">С СОБОЙ</p>
+          <h2>Предметы</h2>
+          <div id="inventory-list"></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">ВАШИ ДЕЙСТВИЯ</p>
+          <h2>Состояние истории</h2>
+          <div id="flags-list"></div>
+        </section>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="game.html">Вернуться к игре ↗</a>
+      </div>
+      <noscript>Для просмотра инвентаря включите JavaScript.</noscript>
+    </main>
+    <footer class="footer wrap">Тихий маяк · интерактивная история</footer>
+    <script src="js/story.js"></script>
+    <script src="js/inventory.js"></script>
+  </body>
+</html>

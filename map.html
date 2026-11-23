@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101820" />
+    <title>Карта — Тихий маяк</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">✦ ТИХИЙ МАЯК</a>
+        <nav aria-label="Главная навигация">
+          <a href="index.html">Главная</a><a href="game.html">Игра</a
+          ><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a
+          ><a href="about.html">О проекте</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="page-heading">
+        <p class="eyebrow">ВАШЕ ПУТЕШЕСТВИЕ / 02</p>
+        <h1>Карта истории</h1>
+        <p>
+          Посещённые сцены отмечены на вашем пути. Другие маршруты можно открыть
+          при повторном прохождении.
+        </p>
+      </section>
+      <section class="panel">
+        <div class="card-top">
+          <h2>Следы на острове</h2>
+          <span class="badge" id="progress">0 / 0</span>
+        </div>
+        <ol class="map-list" id="map-list"></ol>
+      </section>
+      <div class="actions">
+        <a class="button primary" href="game.html">Продолжить историю ↗</a>
+      </div>
+      <noscript>Для просмотра карты включите JavaScript.</noscript>
+    </main>
+    <footer class="footer wrap">Тихий маяк · интерактивная история</footer>
+    <script src="js/story.js"></script>
+    <script src="js/map.js"></script>
+  </body>
+</html>
