@@ -4,6 +4,22 @@ const title = document.getElementById('scene-title');
 const text = document.getElementById('scene-text');
 const choices = document.getElementById('choices');
 const status = document.getElementById('save-status');
+// Изображения задаются для каждой сцены в SCENE_IMAGES в story.js.
+const illustration = document.createElement('img');
+illustration.className = 'scene-illustration';
+illustration.width = 1200;
+illustration.height = 520;
+document.getElementById('scene').before(illustration);
+const fallbackImage = 'images/station.svg';
+illustration.addEventListener('error', () => {
+  // Если отсутствует и запасное изображение, скрываем элемент без зацикливания.
+  if (illustration.getAttribute('src') === fallbackImage) {
+    illustration.hidden = true;
+    return;
+  }
+  illustration.alt = 'Станция «Аврора» над планетой';
+  illustration.src = fallbackImage;
+});
 function persist() {
   status.textContent = saveState(state) ? 'Прогресс сохраняется автоматически.' : 'Сохранение недоступно: прогресс будет потерян при переходе на другую страницу.';
 }
@@ -13,6 +29,10 @@ function restart() {
 }
 function render() {
   const scene = STORY[state.currentScene];
+  const image = SCENE_IMAGES[state.currentScene];
+  illustration.hidden = false;
+  illustration.alt = image?.alt || 'Станция «Аврора» над планетой';
+  illustration.src = image?.src || fallbackImage;
   title.textContent = scene.title;
   text.textContent = scene.text;
   document.getElementById('scene-number').textContent = scene.title.toUpperCase();
