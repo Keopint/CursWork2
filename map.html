@@ -1,45 +1,65 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Карта истории «Станция Аврора»: посещённые сцены и прогресс прохождения." />
     <meta name="theme-color" content="#101820" />
     <title>Карта — Станция «Аврора»</title>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
   </head>
   <body>
     <header class="header">
-      <div class="wrap header-inner">
-        <a class="brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
-        <nav aria-label="Главная навигация">
-          <a href="index.html">Главная</a><a href="game.html">Игра</a
-          ><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a
-          ><a href="about.html">О проекте</a>
+      <div class="container header__inner">
+        <a class="header__brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
+        <nav class="header__nav" aria-label="Главная навигация">
+          <a class="header__link" href="index.html">Главная</a
+          ><a class="header__link" href="game.html">Игра</a
+          ><a class="header__link" href="inventory.html">Инвентарь</a
+          ><a class="header__link" href="map.html">Карта</a
+          ><a class="header__link" href="about.html">О проекте</a>
         </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Переключить тему"
+        >
+          ☀
+        </button>
       </div>
     </header>
-    <main class="wrap">
+    <main class="container">
       <section class="page-heading">
         <p class="eyebrow">ВАШЕ ПУТЕШЕСТВИЕ / 02</p>
-        <h1>Карта истории</h1>
-        <p>
+        <h1 class="page-heading__title">Карта истории</h1>
+        <p class="page-heading__text">
           Посещённые сцены отмечены на вашем пути. Другие маршруты можно открыть
           при повторном прохождении.
         </p>
       </section>
       <section class="panel">
         <div class="card-top">
-          <h2>Отсеки и события станции</h2>
+          <h2 class="card-top__title">Отсеки и события станции</h2>
           <span class="badge" id="progress">0 / 0</span>
         </div>
-        <ol class="map-list" id="map-list"></ol>
+        <ol class="map" id="map-list"></ol>
       </section>
       <div class="actions">
-        <a class="button primary" href="game.html">Продолжить историю ↗</a>
+        <a class="button button--primary" href="game.html"
+          >Продолжить историю ↗</a
+        >
       </div>
       <noscript>Для просмотра карты включите JavaScript.</noscript>
     </main>
-    <footer class="footer wrap">Станция «Аврора» · интерактивная история</footer>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>Станция «Аврора» · интерактивная история</span>
+        <span>Карта посещённых сцен</span>
+      </div>
+    </footer>
     <script src="js/story.js"></script>
     <script src="js/map.js"></script>
   </body>

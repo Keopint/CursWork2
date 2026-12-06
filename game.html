@@ -1,9 +1,81 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ru">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101820"><title>Игра — Станция «Аврора»</title><link rel="stylesheet" href="css/style.css"></head>
-<body>
-<header class="header"><div class="wrap header-inner"><a class="brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a><nav aria-label="Главная навигация"><a href="index.html">Главная</a><a href="game.html">Игра</a><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a><a href="about.html">О проекте</a></nav></div></header>
-<main class="wrap"><section class="page-heading"><p class="eyebrow">ВАША ИСТОРИЯ / <span id="scene-number">АВРОРА</span></p><h1>Станция «Аврора»</h1><p>Читайте внимательно: некоторые пути откроются только после ваших действий.</p></section><section class="story-card" aria-labelledby="scene-title"><div class="card-top"><span class="badge">✦ ИСТОРИЯ</span><a class="text-link" href="map.html">Карта пути ↗</a></div><div id="scene" aria-live="polite"><h2 id="scene-title">Загрузка истории…</h2><p id="scene-text"></p></div><div id="choices" class="choices" aria-label="Варианты выбора"></div></section><div class="game-footer"><p id="save-status" role="status">Прогресс сохраняется автоматически.</p><button class="link-button" id="reset" type="button">Начать заново ↺</button></div><noscript>Для игры включите JavaScript.</noscript></main>
-<footer class="footer wrap">Станция «Аврора» · интерактивная история</footer>
-<script src="js/story.js"></script><script src="js/game.js"></script>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Игровой экран квеста «Станция Аврора»: выбор действий, предметы и несколько концовок." />
+    <meta name="theme-color" content="#101820" />
+    <title>Игра — Станция «Аврора»</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
+        <nav class="header__nav" aria-label="Главная навигация">
+          <a class="header__link" href="index.html">Главная</a
+          ><a class="header__link" href="game.html">Игра</a
+          ><a class="header__link" href="inventory.html">Инвентарь</a
+          ><a class="header__link" href="map.html">Карта</a
+          ><a class="header__link" href="about.html">О проекте</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Переключить тему"
+        >
+          ☀
+        </button>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-heading">
+        <p class="eyebrow">
+          ВАША ИСТОРИЯ / <span id="scene-number">АВРОРА</span>
+        </p>
+        <h1 class="page-heading__title">Станция «Аврора»</h1>
+        <p class="page-heading__text">
+          Читайте внимательно: некоторые пути откроются только после ваших
+          действий.
+        </p>
+      </section>
+      <section class="story-card" aria-labelledby="scene-title">
+        <div class="card-top">
+          <span class="badge">✦ ИСТОРИЯ</span
+          ><a class="text-link" href="map.html">Карта пути ↗</a>
+        </div>
+        <div class="story-card__scene" id="scene" aria-live="polite">
+          <h2 class="story-card__title" id="scene-title">
+            Загрузка истории…
+          </h2>
+          <p class="story-card__text" id="scene-text"></p>
+        </div>
+        <div
+          class="story-card__choices"
+          id="choices"
+          aria-label="Варианты выбора"
+        ></div>
+      </section>
+      <div class="game-footer">
+        <p class="game-footer__status" id="save-status" role="status">
+          Прогресс сохраняется автоматически.
+        </p>
+        <button class="link-button" id="reset" type="button">
+          Начать заново ↺
+        </button>
+      </div>
+      <noscript>Для игры включите JavaScript.</noscript>
+    </main>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>Станция «Аврора» · интерактивная история</span>
+        <span>Прогресс хранится в localStorage</span>
+      </div>
+    </footer>
+    <script src="js/story.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

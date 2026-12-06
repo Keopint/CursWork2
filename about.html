@@ -1,28 +1,41 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="О проекте «Станция Аврора»: правила игры, сохранение прогресса и форма обратной связи." />
     <meta name="theme-color" content="#101820" />
     <title>О проекте — Станция «Аврора»</title>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
   </head>
   <body>
     <header class="header">
-      <div class="wrap header-inner">
-        <a class="brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
-        <nav aria-label="Главная навигация">
-          <a href="index.html">Главная</a><a href="game.html">Игра</a
-          ><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a
-          ><a href="about.html">О проекте</a>
+      <div class="container header__inner">
+        <a class="header__brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
+        <nav class="header__nav" aria-label="Главная навигация">
+          <a class="header__link" href="index.html">Главная</a
+          ><a class="header__link" href="game.html">Игра</a
+          ><a class="header__link" href="inventory.html">Инвентарь</a
+          ><a class="header__link" href="map.html">Карта</a
+          ><a class="header__link" href="about.html">О проекте</a>
         </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Переключить тему"
+        >
+          ☀
+        </button>
       </div>
     </header>
-    <main class="wrap">
+    <main class="container">
       <section class="page-heading">
         <p class="eyebrow">СПРАВКА / О ПРОЕКТЕ</p>
-        <h1>Как играть</h1>
-        <p>
+        <h1 class="page-heading__title">Как играть</h1>
+        <p class="page-heading__text">
           Небольшая история о свете, памяти и выборе, который помогает вернуться
           домой.
         </p>
@@ -30,16 +43,17 @@
       <div class="grid">
         <section class="panel">
           <p class="eyebrow">01 / ПРАВИЛА</p>
-          <h2>Следуйте за историей</h2>
-          <p>
+          <h2 class="panel__title">Следуйте за историей</h2>
+          <p class="panel__text">
             Читайте сцены и выбирайте действия. Некоторые варианты зависят от
-            найденных предметов и ваших поступков. У станции не один путь к спасению.
+            найденных предметов и ваших поступков. У станции не один путь к
+            спасению.
           </p>
         </section>
         <section class="panel">
           <p class="eyebrow">02 / ПРОГРЕСС</p>
-          <h2>Продолжайте в любой момент</h2>
-          <p>
+          <h2 class="panel__title">Продолжайте в любой момент</h2>
+          <p class="panel__text">
             История сохраняется в браузере автоматически. Инвентарь и карту
             можно открыть через меню. Кнопка «Начать заново» очистит прогресс
             после подтверждения.
@@ -47,15 +61,100 @@
         </section>
       </div>
       <section class="intro">
-        <h2>О проекте</h2>
-        <p>
+        <h2 class="intro__title">О проекте</h2>
+        <p class="intro__text">
           Учебный клиентский проект на HTML, CSS и JavaScript. Работает без
           сервера, регистрации и внешних библиотек. При недоступном хранилище
           продолжение после перезагрузки невозможно.
         </p>
-        <a class="button primary" href="game.html">К истории ↗</a>
+        <a class="button button--primary" href="game.html">К истории ↗</a>
+      </section>
+      <section class="feedback" aria-labelledby="feedback-title">
+        <div class="feedback__column">
+          <p class="eyebrow">ОБРАТНАЯ СВЯЗЬ</p>
+          <h2 class="feedback__title" id="feedback-title">Оставьте отзыв</h2>
+          <p class="feedback__text">
+            Поделитесь впечатлениями о станции. Отзыв сохраняется только в этом
+            браузере и не отправляется на сервер.
+          </p>
+          <form class="feedback__form" id="feedback-form" novalidate>
+            <div class="feedback__field">
+              <label class="feedback__label" for="feedback-name"
+                >Имя или позывной</label
+              >
+              <input
+                class="feedback__input"
+                id="feedback-name"
+                name="name"
+                type="text"
+                maxlength="40"
+                autocomplete="nickname"
+                aria-describedby="feedback-name-error"
+                required
+              />
+              <p
+                class="feedback__error"
+                id="feedback-name-error"
+                role="alert"
+              ></p>
+            </div>
+            <div class="feedback__field">
+              <label class="feedback__label" for="feedback-rating"
+                >Оценка истории</label
+              >
+              <select
+                class="feedback__select"
+                id="feedback-rating"
+                name="rating"
+              >
+                <option value="5">5 — отлично</option>
+                <option value="4">4 — хорошо</option>
+                <option value="3">3 — нормально</option>
+                <option value="2">2 — слабо</option>
+                <option value="1">1 — плохо</option>
+              </select>
+            </div>
+            <div class="feedback__field">
+              <label class="feedback__label" for="feedback-message">Отзыв</label>
+              <textarea
+                class="feedback__textarea"
+                id="feedback-message"
+                name="message"
+                rows="4"
+                maxlength="500"
+                aria-describedby="feedback-message-error"
+                required
+              ></textarea>
+              <p
+                class="feedback__error"
+                id="feedback-message-error"
+                role="alert"
+              ></p>
+            </div>
+            <div class="feedback__actions">
+              <button class="button button--primary" type="submit">
+                Отправить отзыв
+              </button>
+              <p
+                class="feedback__status"
+                id="feedback-status"
+                role="status"
+              ></p>
+            </div>
+          </form>
+        </div>
+        <div class="feedback__saved">
+          <h3 class="feedback__subtitle">Сохранённые отзывы</h3>
+          <ul class="feedback__list" id="feedback-list"></ul>
+        </div>
       </section>
     </main>
-    <footer class="footer wrap">Станция «Аврора» · интерактивная история</footer>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>Станция «Аврора» · интерактивная история</span>
+        <span>Форма обратной связи · localStorage</span>
+      </div>
+    </footer>
+    <script src="js/feedback.js"></script>
   </body>
 </html>

@@ -1,47 +1,69 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Инвентарь героя квеста «Станция Аврора»: найденные предметы и состояние истории." />
     <meta name="theme-color" content="#101820" />
     <title>Инвентарь — Станция «Аврора»</title>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
   </head>
   <body>
     <header class="header">
-      <div class="wrap header-inner">
-        <a class="brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
-        <nav aria-label="Главная навигация">
-          <a href="index.html">Главная</a><a href="game.html">Игра</a
-          ><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a
-          ><a href="about.html">О проекте</a>
+      <div class="container header__inner">
+        <a class="header__brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
+        <nav class="header__nav" aria-label="Главная навигация">
+          <a class="header__link" href="index.html">Главная</a
+          ><a class="header__link" href="game.html">Игра</a
+          ><a class="header__link" href="inventory.html">Инвентарь</a
+          ><a class="header__link" href="map.html">Карта</a
+          ><a class="header__link" href="about.html">О проекте</a>
         </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Переключить тему"
+        >
+          ☀
+        </button>
       </div>
     </header>
-    <main class="wrap">
+    <main class="container">
       <section class="page-heading">
         <p class="eyebrow">ВАШЕ ПУТЕШЕСТВИЕ / 01</p>
-        <h1>Инвентарь</h1>
-        <p>Всё, что вы нашли и узнали на станции.</p>
+        <h1 class="page-heading__title">Инвентарь</h1>
+        <p class="page-heading__text">
+          Всё, что вы нашли и узнали на станции.
+        </p>
       </section>
       <div class="grid">
         <section class="panel">
           <p class="eyebrow">С СОБОЙ</p>
-          <h2>Предметы</h2>
+          <h2 class="panel__title">Предметы</h2>
           <div id="inventory-list"></div>
         </section>
         <section class="panel">
           <p class="eyebrow">ВАШИ ДЕЙСТВИЯ</p>
-          <h2>Состояние истории</h2>
+          <h2 class="panel__title">Состояние истории</h2>
           <div id="flags-list"></div>
         </section>
       </div>
       <div class="actions">
-        <a class="button primary" href="game.html">Вернуться к игре ↗</a>
+        <a class="button button--primary" href="game.html"
+          >Вернуться к игре ↗</a
+        >
       </div>
       <noscript>Для просмотра инвентаря включите JavaScript.</noscript>
     </main>
-    <footer class="footer wrap">Станция «Аврора» · интерактивная история</footer>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>Станция «Аврора» · интерактивная история</span>
+        <span>Найденные предметы и флаги истории</span>
+      </div>
+    </footer>
     <script src="js/story.js"></script>
     <script src="js/inventory.js"></script>
   </body>

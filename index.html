@@ -1,49 +1,71 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Интерактивная история «Станция Аврора»: исследуйте орбитальную станцию, собирайте предметы и найдите путь домой." />
     <meta name="theme-color" content="#101820" />
     <title>Главная — Станция «Аврора»</title>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
   </head>
   <body>
     <header class="header">
-      <div class="wrap header-inner">
-        <a class="brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
-        <nav aria-label="Главная навигация">
-          <a href="index.html">Главная</a><a href="game.html">Игра</a
-          ><a href="inventory.html">Инвентарь</a><a href="map.html">Карта</a
-          ><a href="about.html">О проекте</a>
+      <div class="container header__inner">
+        <a class="header__brand" href="index.html">✦ СТАНЦИЯ «АВРОРА»</a>
+        <nav class="header__nav" aria-label="Главная навигация">
+          <a class="header__link" href="index.html">Главная</a
+          ><a class="header__link" href="game.html">Игра</a
+          ><a class="header__link" href="inventory.html">Инвентарь</a
+          ><a class="header__link" href="map.html">Карта</a
+          ><a class="header__link" href="about.html">О проекте</a>
         </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Переключить тему"
+        >
+          ☀
+        </button>
       </div>
     </header>
-    <main class="wrap">
+    <main class="container">
       <section class="hero">
         <p class="eyebrow">ИНТЕРАКТИВНАЯ ИСТОРИЯ · КОРОТКИЙ КВЕСТ</p>
-        <h1>Когда погаснет свет,<br /><span>найди дорогу домой.</span></h1>
-        <p class="lead">
+        <h1 class="hero__title">
+          Когда погаснет свет,<br /><span class="hero__title-accent"
+            >найди дорогу домой.</span
+          >
+        </h1>
+        <p class="hero__lead">
           Заброшенная орбитальная станция. Исчезнувший экипаж. И один сигнал,
           который может спасти вашу жизнь.
         </p>
-        <div class="actions">
-          <a class="button primary" href="game.html">Начать игру ↗</a
-          ><a class="button secondary" href="about.html">Как играть</a>
+        <div class="actions hero__actions">
+          <a class="button button--primary" href="game.html">Начать игру ↗</a
+          ><a class="button button--secondary" href="about.html">Как играть</a>
         </div>
-        <div class="hero-meta">
+        <div class="hero__meta">
           <span>✦ История с выборами</span><span>◷ 5–10 минут</span
           ><span>⌁ Прогресс сохраняется</span>
         </div>
       </section>
       <section class="intro">
         <p class="eyebrow">ВАША ИСТОРИЯ</p>
-        <h2>Каждый выбор оставляет след.</h2>
-        <p>
+        <h2 class="intro__title">Каждый выбор оставляет след.</h2>
+        <p class="intro__text">
           Исследуйте станцию, найдите карту доступа и восстановите связь, прежде
           чем закончится кислород.
         </p>
       </section>
     </main>
-    <footer class="footer wrap">Станция «Аврора» · интерактивная история</footer>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>Станция «Аврора» · интерактивная история</span>
+        <span>Учебный проект · HTML5, CSS3, JavaScript</span>
+      </div>
+    </footer>
   </body>
 </html>
